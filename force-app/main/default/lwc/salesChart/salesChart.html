@@ -1,0 +1,12 @@
+<template>
+    <div class="slds-box slds-theme_default">
+        <h3 class="slds-text-heading_small slds-m-bottom_small">{title}</h3>
+        <template lwc:if={error}>
+            <p class="slds-text-color_error" data-id="error">{error}</p>
+        </template>
+        <template lwc:if={isEmpty}>
+            <p class="slds-text-color_weak" data-id="empty">No data for these filters.</p>
+        </template>
+        <div class="chart-container" lwc:dom="manual"></div>
+    </div>
+</template>

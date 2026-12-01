@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>SalesDashboardController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description
+    >Lets users run the Sales Dashboard LWC. Data visibility still follows the user's own Opportunity access and sharing (USER_MODE).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales Dashboard</label>
+</PermissionSet>

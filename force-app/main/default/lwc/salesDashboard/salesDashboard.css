@@ -1,0 +1,10 @@
+.kpi {
+    height: 100%;
+}
+.kpi-value {
+    font-weight: 700;
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+.drill-table {
+    max-height: 420px;
+}

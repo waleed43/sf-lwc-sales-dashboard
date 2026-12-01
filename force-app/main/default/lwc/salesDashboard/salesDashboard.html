@@ -1,0 +1,140 @@
+<template>
+    <lightning-card title="Sales Dashboard" icon-name="standard:opportunity">
+        <div slot="actions">
+            <lightning-button
+                label="Reset filters"
+                icon-name="utility:undo"
+                onclick={handleReset}
+                data-id="reset"
+            ></lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium">
+            <!-- Filters -->
+            <lightning-layout multiple-rows class="slds-m-bottom_medium">
+                <lightning-layout-item size="12" medium-device-size="3" padding="horizontal-small">
+                    <lightning-input
+                        type="date"
+                        label="Close date from"
+                        value={startDate}
+                        onchange={handleStartDate}
+                        data-id="start"
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="3" padding="horizontal-small">
+                    <lightning-input
+                        type="date"
+                        label="Close date to"
+                        value={endDate}
+                        onchange={handleEndDate}
+                        data-id="end"
+                    ></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="3" padding="horizontal-small">
+                    <lightning-combobox
+                        label="Owner"
+                        value={ownerValue}
+                        options={ownerOptions}
+                        onchange={handleOwner}
+                        data-id="owner"
+                    ></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="3" padding="horizontal-small">
+                    <lightning-combobox
+                        label="Stage"
+                        value={stageValue}
+                        options={stageOptions}
+                        onchange={handleStage}
+                        data-id="stage"
+                    ></lightning-combobox>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <template lwc:if={error}>
+                <div
+                    class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium"
+                    role="alert"
+                    data-id="error"
+                >
+                    {error}
+                </div>
+            </template>
+
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading dashboard" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- KPI tiles -->
+            <lightning-layout multiple-rows class="slds-m-bottom_medium">
+                <template for:each={kpis} for:item="kpi">
+                    <lightning-layout-item key={kpi.key} size="6" medium-device-size="3" padding="around-small">
+                        <div class="kpi slds-box slds-theme_default" data-id={kpi.key}>
+                            <p class="slds-text-title_caps">{kpi.label}</p>
+                            <p class="slds-text-heading_large kpi-value">{kpi.value}</p>
+                            <p class="slds-text-color_weak slds-text-body_small">{kpi.sub}</p>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+
+            <!-- Charts -->
+            <lightning-layout multiple-rows class="slds-m-bottom_medium">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <c-sales-chart
+                        type="bar"
+                        title="Pipeline by stage (click a bar to drill down)"
+                        series-label="Amount"
+                        labels={stageSeries.labels}
+                        values={stageSeries.values}
+                        onsegmentselect={handleStageSelect}
+                        data-id="stage-chart"
+                    ></c-sales-chart>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <c-sales-chart
+                        type="line"
+                        title="Closed won by month"
+                        series-label="Won"
+                        labels={monthSeries.labels}
+                        values={monthSeries.values}
+                        data-id="month-chart"
+                    ></c-sales-chart>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <!-- Drill-down -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_x-small">
+                <h3 class="slds-text-heading_small slds-col" data-id="drill-title">{drillTitle}</h3>
+                <template lwc:if={hasDrill}>
+                    <lightning-button
+                        variant="base"
+                        label="Clear drill-down"
+                        onclick={handleClearDrill}
+                        data-id="clear-drill"
+                    ></lightning-button>
+                </template>
+            </div>
+            <template lwc:if={drillError}>
+                <p class="slds-text-color_error" data-id="drill-error">{drillError}</p>
+            </template>
+            <template lwc:if={hasRows}>
+                <div class="drill-table">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={rows}
+                        columns={columns}
+                        hide-checkbox-column
+                        data-id="table"
+                    ></lightning-datatable>
+                </div>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-vertical_small" data-id="no-rows">
+                    No opportunities match these filters.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
