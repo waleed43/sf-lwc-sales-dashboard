@@ -4,6 +4,12 @@
 
 This is an Opportunity dashboard built as a Lightning Web Component. It shows KPI tiles and **Chart.js** charts, with filters for **date range, owner and stage**. Click a bar to **drill down** into the matching Opportunities. Every number comes from **cacheable Apex** through the wire service and respects the user's own access.
 
+## Demo video
+
+[![Demo of sf-lwc-sales-dashboard](docs/demo/demo.gif)](docs/demo/demo.mp4)
+
+Click the preview to open the full 51 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. KPI tiles and Chart.js charts, a stage filter, **Reset filters**, and a click on the Closed Won bar to drill down into the table.
+
 ## The problem
 
 Standard reports and dashboards are powerful but rigid. Sales managers often want a single screen where they can change the period, pick a rep, click into a stage and see the deals behind the number, without building a new report each time.
