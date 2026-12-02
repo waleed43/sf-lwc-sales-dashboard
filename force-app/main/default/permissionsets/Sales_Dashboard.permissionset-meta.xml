@@ -8,4 +8,8 @@
     >Lets users run the Sales Dashboard LWC. Data visibility still follows the user's own Opportunity access and sharing (USER_MODE).</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Sales Dashboard</label>
+    <tabSettings>
+        <tab>Sales_Dashboard</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>

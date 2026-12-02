@@ -81,12 +81,13 @@ sf org assign permset --name Sales_Dashboard
 sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 10
 ```
 
-Then add the component to a page:
+The deploy includes the **Sales Dashboard** app page and tab. The permission set makes the tab visible, so open it from the App Launcher (search "Sales Dashboard") or go to `/lightning/n/Sales_Dashboard`.
 
-1. Open the **App Launcher**, go to **Lightning App Builder → New → App Page**, and name it "Sales Dashboard".
-2. Drag **Sales Dashboard** (under Custom components) onto the page, then save and activate it for your app.
+A new org has no Opportunities. To create 4 clearly fake "Demo" Accounts and 24 Opportunities across stages and months, run:
 
-A new scratch org has no Opportunities. Create a few with different stages, owners, amounts and close dates, or import sample data, before you open the page.
+```bash
+sf apex run --file scripts/apex/demo-data.apex
+```
 
 ## Local checks (no org needed)
 
@@ -108,9 +109,25 @@ A GitHub Actions workflow that runs the same checks is included at `ci/github-ac
 - Testing: Apex unit tests, Jest with `createApexTestWireAdapter` and a mocked Chart.js, plus pure-function tests
 - Tooling: ESLint, Prettier (Apex and XML plugins) and GitHub Actions
 
-## Screenshots and demo
+## Tested in a Developer Edition org
 
-Screenshots and a short demo video will be added after the project is deployed to a Developer Edition org. The code has not been deployed to an org yet. Apex tests are written but have not been run in an org, while the LWC Jest tests, linting and formatting checks pass locally.
+Deployed with `sf project deploy start` to a free Salesforce Developer Edition org on 2 Dec 2026. The Apex tests were run there with `sf apex run test --code-coverage`:
+
+| Tests | Result      | Coverage of this project's classes and triggers |
+| ----- | ----------- | ----------------------------------------------- |
+| 13    | all passing | **100%** (128/128 lines)                        |
+
+![Apex test results](docs/screenshots/apex-test-results.png)
+
+## Screenshots
+
+These are from the demo org, with 24 clearly fake "Demo Deal" Opportunities. Chart.js v4 loads from the static resource and renders under Lightning Web Security.
+
+![Sales Dashboard](docs/screenshots/sales-dashboard.png)
+
+**Full page, with the drill-down table**
+
+![Sales Dashboard full page](docs/screenshots/sales-dashboard-full.png)
 
 ## Third-party
 

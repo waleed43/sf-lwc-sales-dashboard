@@ -85,9 +85,7 @@ export default class SalesChart extends LightningElement {
                     {
                         label: this.seriesLabel,
                         data: [...this._values],
-                        backgroundColor: isLine
-                            ? 'rgba(1,118,211,0.15)'
-                            : this._labels.map((_, i) => COLORS[i % COLORS.length]),
+                        backgroundColor: this.backgroundColors(),
                         borderColor: '#0176d3',
                         fill: isLine,
                         tension: 0.3
@@ -101,6 +99,11 @@ export default class SalesChart extends LightningElement {
                 onClick: (evt, elements) => this.handleChartClick(elements)
             }
         };
+    }
+
+    /** Bars get one colour per label; recomputed on every update because data usually arrives after init. */
+    backgroundColors() {
+        return this.type === 'line' ? 'rgba(1,118,211,0.15)' : this._labels.map((_, i) => COLORS[i % COLORS.length]);
     }
 
     handleChartClick(elements) {
@@ -121,6 +124,7 @@ export default class SalesChart extends LightningElement {
         }
         this.chart.data.labels = [...this._labels];
         this.chart.data.datasets[0].data = [...this._values];
+        this.chart.data.datasets[0].backgroundColor = this.backgroundColors();
         this.chart.update();
     }
 

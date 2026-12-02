@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Sales Dashboard (LWC + Chart.js)</description>
+    <flexiPage>Sales_Dashboard</flexiPage>
+    <label>Sales Dashboard</label>
+    <motif>Custom55: Chart</motif>
+</CustomTab>
