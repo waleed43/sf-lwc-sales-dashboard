@@ -8,7 +8,7 @@ This is an Opportunity dashboard built as a Lightning Web Component. It shows KP
 
 [![Demo of sf-lwc-sales-dashboard](docs/demo/demo.gif)](docs/demo/demo.mp4)
 
-Click the preview to open the full 51 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. KPI tiles and Chart.js charts, a stage filter, **Reset filters**, and a click on the Closed Won bar to drill down into the table.
+Click the preview to open the full 51 s walkthrough with English voiceover ([`docs/demo/demo.mp4`](docs/demo/demo.mp4); [transcript](docs/demo/narration.md)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. KPI tiles and Chart.js charts, a stage filter, **Reset filters**, and a click on the Closed Won bar to drill down into the table.
 
 ## The problem
 
